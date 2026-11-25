@@ -1,0 +1,277 @@
+body {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.container {
+    width: 94%;
+    max-width: 1300px;
+    margin: 15px auto;
+}
+
+.header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+    padding: 10px 5px;
+    margin-bottom: 15px;
+}
+
+.menu {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: start;
+    grid-column-gap: 20px;
+
+    & a {
+        text-decoration: none;
+        color: #1e88e5;
+        padding: 8px 14px;
+        border-radius: 5px;
+        font-size: 16px;
+
+        &:hover {
+            background-color: #e3f2fd;
+        }
+
+        &.active {
+            background-color: #1e88e5;
+            color: #ffffff;
+
+            &:hover {
+                background-color: #1565c0;
+            }
+        }
+    }
+}
+
+.search {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-column-gap: 6px;
+    align-items: center;
+
+    & input {
+        padding: 4px 8px;
+        border: 1px solid #888888;
+        border-radius: 3px;
+        font-size: 14px;
+    }
+
+    & button {
+        padding: 5px 12px;
+        background-color: #1e88e5;
+        color: #ffffff;
+        border-radius: 4px;
+        font-size: 14px;
+
+        &:hover {
+            background-color: #1565c0;
+        }
+    }
+}
+
+.gallery {
+    width: 99%;
+    margin: 0 auto 25px auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-rows: repeat(3, 130px);
+    grid-template-areas:
+        "pic1 pic1 pic2"
+        "pic1 pic1 pic3"
+        "pic4 pic5 pic6";
+
+
+    & img {
+        width: 100%;
+        height: 100%;
+        display: block;
+    }
+}
+
+.pic1 {
+    grid-area: pic1;
+}
+
+.pic2 {
+    grid-area: pic2;
+}
+
+.pic3 {
+    grid-area: pic3;
+}
+
+.pic4 {
+    grid-area: pic4;
+}
+
+.pic5 {
+    grid-area: pic5;
+}
+
+.pic6 {
+    grid-area: pic6;
+}
+
+.top-cards {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-gap: 15px;
+    margin-bottom: 30px;
+}
+
+.small-card {
+    text-align: center;
+
+    & img {
+        width: 85px;
+        height: 85px;
+        border: 1px solid #333333;
+        display: block;
+        margin: 0 auto 6px auto;
+    }
+
+    & h3 {
+        margin: 0 0 4px 0;
+        font-size: 15px;
+    }
+
+    & p {
+        margin: 0;
+        font-size: 14px;
+    }
+}
+
+.main-section {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr 1fr;
+    grid-gap: 20px;
+    align-items: start;
+}
+
+.left-column {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-row-gap: 25px;
+}
+
+.right-column {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-row-gap: 25px;
+}
+
+.big-card {
+    border-radius: 25px;
+    padding: 20px 25px;
+
+    /*? применение из задания лекция 4*/
+    &:has(.btn-left) {
+        border: 1px solid #f4c2d7;
+    }
+
+    &:has(.btn-right) {
+        border: 1px solid #f5d7a8;
+    }
+
+    & h2 {
+        text-align: center;
+        margin: 15px 0;
+        font-size: 20px;
+    }
+
+    & p {
+        font-size: 15px;
+        line-height: 1.5;
+        text-align: justify;
+        margin: 0 0 12px 0;
+    }
+}
+
+.big-img {
+    width: 85%;
+    height: 140px;
+    border-radius: 25px;
+    display: block;
+    margin: 10px auto;
+}
+
+.btn-left {
+    text-align: left;
+    margin-top: 20px;
+}
+
+.btn-right {
+    text-align: right;
+    margin-top: 20px;
+}
+
+.more-btn {
+    padding: 5px 14px;
+    background-color: #1e88e5;
+    color: #ffffff;
+    text-decoration: none;
+    border: 2px solid #000000;
+    border-radius: 6px;
+    font-size: 14px;
+
+    &:hover {
+        background-color: #1565c0;
+    }
+}
+
+.footer {
+    border-top: 1px solid #d9d9d9;
+    padding: 15px 0;
+    text-align: center;
+    font-size: 15px;
+    color: #444444;
+
+    & p {
+        margin: 0;
+    }
+}
+
+@media (max-width: 800px) {
+    .header {
+        grid-template-columns: 1fr;
+        grid-row-gap: 12px;
+    }
+
+    .menu {
+        grid-template-columns: 1fr 1fr;
+        grid-gap: 8px;
+        text-align: center;
+    }
+
+    .search {
+        grid-template-columns: 1fr;
+        grid-row-gap: 8px;
+    }
+
+    .gallery {
+        width: 100%;
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(6, 200px);
+        grid-template-areas:
+            "pic1"
+            "pic2"
+            "pic3"
+            "pic4"
+            "pic5"
+            "pic6";
+        grid-row-gap: 10px;
+    }
+
+    .top-cards,
+    .main-section {
+        grid-template-columns: 1fr;
+    }
+
+    .big-img {
+        height: auto;
+        width: 100%;
+    }
+}
